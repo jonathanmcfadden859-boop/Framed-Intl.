@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Framed - Animation Drawing (1:1 Preview)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <div class="title-bar">
+            <span>Framed International: Collaborative Drawing Studio</span>
+            <span>Canvas: 800 × 600px | Preview: 400 × 300px</span>
+        </div>
+
+        <div class="toolbar-container">
+            <div class="toolbar-row">
+                <div class="toolbar-section">
+                    <div class="tool-button active" data-tool="pen" title="Pencil">✏️</div>
+                    <div class="tool-button" data-tool="brush" title="Brush">🖌️</div>
+                    <div class="tool-button" data-tool="fill" title="Fill With Color">🪣</div>
+                    <div class="tool-button" data-tool="eraser" title="Eraser">🧹</div>
+                    <div class="tool-button" data-tool="line" title="Line">📏</div>
+                    <div class="tool-button" data-tool="rectangle" title="Rectangle">⬛</div>
+                    <div class="tool-button" data-tool="circle" title="Circle">⭕</div>
+                </div>
+
+                <div class="control-section">
+                    <span>Size:</span>
+                    <input type="range" class="slider brush-slider" min="1" max="20" value="3">
+                    <span class="brush-size-value">3</span>
+                </div>
+
+                <div class="control-section">
+                    <span>Opacity:</span>
+                    <input type="range" class="slider opacity-slider" min="1" max="100" value="100">
+                    <span class="opacity-value">100%</span>
+                </div>
+
+                <div class="toolbar-section">
+                    <div class="tool-button" id="saveBtn" title="Save Frame">💾</div>
+                </div>
+
+                <div class="toolbar-color-section">
+                    <div class="toolbar-current-colors">
+                        <div class="toolbar-current-color" id="currentColor" style="background-color: #000000;"
+                            title="Foreground Color"></div>
+                        <div class="toolbar-current-color" id="backgroundColor" style="background-color: #ffffff;"
+                            title="Background Color"></div>
+                    </div>
+                    <div class="toolbar-color-gradient" id="colorGradient" title="Color Picker"></div>
+                    <div class="toolbar-brightness-gradient" id="brightnessGradient" title="Brightness"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-area">
+            <div class="workspace">
+                <div class="canvas-container" style="position:relative">
+                    <div class="canvas-wrapper">
+                        <canvas id="canvas" width="800" height="600"></canvas>
+                        <canvas id="onionCanvas"
+                            style="position:absolute; left:0; top:0; pointer-events:none; z-index:2;"></canvas>
+                        <div class="collaborator-cursors" id="collaboratorCursors"></div>
+                    </div>
+                </div>
+
+                <div class="preview-container">
+                    <div class="preview-header">Animation Preview • 8 FPS • 1:2 Scale</div>
+                    <div class="preview-canvas-wrapper">
+                        <canvas id="previewCanvas" width="400" height="300"></canvas>
+                    </div>
+                    <div class="preview-controls">
+                        <button class="timeline-btn" id="fullscreenBtn">⛶ Fullscreen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-container">
+            <div class="timeline-controls">
+                <button class="timeline-btn" id="prevFrameBtn">◀ Previous</button>
+                <button class="timeline-btn" id="nextFrameBtn">Next ▶</button>
+            </div>
+            <div class="frame-timeline" id="frameTimeline"></div>
+        </div>
+
+        <div class="status-bar">
+            <div class="connection-status disconnected" id="connectionStatus">Offline</div>
+            <div class="status-section">Ready</div>
+            <div class="status-section">Tool: Pencil</div>
+            <div class="status-section">Size: 3px | Opacity: 100%</div>
+            <div id="locationTicker" class="status-section location-ticker">
+                <div class="ticker-inner">You are currently drawing with participants from: —</div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
